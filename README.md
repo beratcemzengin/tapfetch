@@ -5,13 +5,13 @@ Kotlin ve Jetpack Compose ile yazılmış, tek izni `INTERNET` olan medya indirm
 
 ## APK alma (Android Studio gerekmez)
 
-1. Projeyi bir GitHub deposuna gönderin. Her `push` bir derleme başlatır; elle başlatmak için
-   **Actions → Build APK → Run workflow**.
-2. Biten çalışmanın sayfasındaki **Artifacts** bölümünden `app-debug` dosyasını indirin.
-   ZIP içindeki `app-debug.apk` dosyasını telefona kurun.
+[Son sürümün sayfasından](https://github.com/beratcemzengin/medya-indirici/releases/latest) `.apk`
+dosyasını telefona indirip kurun.
 
-Her derleme yeni bir debug anahtarıyla imzalanır. Yeni sürüm "uygulama yüklenmedi" hatası verirse
-önce eski sürümü kaldırın.
+`main` dalına her `push` yeni bir APK derler ve Releases bölümünde yayınlar. Elle başlatmak için
+**Actions → Build APK → Run workflow**.
+
+Her derleme yeni bir debug anahtarıyla imzalanır; yeni sürümü kurmadan önce eskisini kaldırın.
 
 ## Kullanım
 
