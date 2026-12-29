@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Medya İndirici</string>
+    <string name="share_label">Medyayı indir</string>
+
+    <string name="paste_and_download">Yapıştır ve İndir</string>
+    <string name="home_hint">Bir bağlantı kopyalayıp düğmeye dokunun ya da başka bir uygulamada Paylaş menüsünden “Medyayı indir”i seçin.</string>
+    <string name="home_supported">Doğrudan medya bağlantıları her zaman çalışır. Instagram, YouTube ve X bağlantıları için Ayarlar’da Media Resolver API tanımlayın.</string>
+    <string name="resolving">Bağlantı çözümleniyor…</string>
+    <string name="download_queued">İndirme başladı: %1$s</string>
+
+    <string name="settings">Ayarlar</string>
+    <string name="back">Geri</string>
+    <string name="settings_api_title">Media Resolver API</string>
+    <string name="settings_api_description">Sosyal medya bağlantıları yalnızca burada tanımladığınız servise gönderilir. Yalnızca indirme yetkiniz olan içerikler için kullanın.</string>
+    <string name="settings_endpoint">API adresi</string>
+    <string name="settings_endpoint_hint">https://api.ornek.com</string>
+    <string name="settings_endpoint_support">Sonuna otomatik olarak /resolve eklenir.</string>
+    <string name="settings_endpoint_error">Geçerli bir https:// adresi girin.</string>
+    <string name="settings_key">API anahtarı (isteğe bağlı)</string>
+    <string name="settings_key_support">Cihazda şifreli saklanır, Authorization: Bearer başlığıyla gönderilir.</string>
+    <string name="settings_save">Kaydet</string>
+    <string name="settings_saved">Kaydedildi</string>
+    <string name="settings_save_failed">Ayarlar kaydedilemedi.</string>
+
+    <!-- Android 12+ Toast metinlerini iki satırla sınırlar; hata metinleri kısa tutulmalıdır. -->
+    <string name="error_no_link">Geçerli bir bağlantı bulunamadı.</string>
+    <string name="error_insecure_link">Yalnızca https:// bağlantıları indirilebilir.</string>
+    <string name="error_unsupported_link">Bu bağlantı türü desteklenmiyor.</string>
+    <string name="error_api_not_configured">Önce Ayarlar’da Media Resolver API adresini tanımlayın.</string>
+    <string name="error_drm">Bu içerik DRM korumalı, indirilemez.</string>
+    <string name="error_access_denied">Bu içeriğe erişim yetkiniz yok ya da API anahtarı geçersiz.</string>
+    <string name="error_not_found">İçerik bulunamadı veya kaldırılmış.</string>
+    <string name="error_rate_limited">Çok fazla istek gönderildi. Biraz sonra tekrar deneyin.</string>
+    <string name="error_network">API servisine ulaşılamadı. Bağlantınızı kontrol edin.</string>
+    <string name="error_server">API servisi isteği işleyemedi.</string>
+    <string name="error_invalid_response">API servisinden geçersiz yanıt alındı.</string>
+    <string name="error_download_manager">İndirme başlatılamadı. Sistem indirme yöneticisini kontrol edin.</string>
+</resources>
