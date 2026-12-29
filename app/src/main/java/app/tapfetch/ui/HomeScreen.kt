@@ -30,7 +30,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
@@ -61,7 +60,6 @@ fun HomeScreen(
     input: String,
     state: DownloadState,
     downloads: List<DownloadItem>?,
-    showConnectHint: Boolean,
     onInputChange: (String) -> Unit,
     onPasteAndDownload: () -> Unit,
     onDownload: () -> Unit,
@@ -101,10 +99,7 @@ fun HomeScreen(
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             item(key = "link") {
-                LinkCard(input, state, onInputChange, onPasteAndDownload, onDownload, onOpenSettings)
-            }
-            if (showConnectHint) {
-                item(key = "connect") { ConnectHint(onOpenSettings) }
+                LinkCard(input, state, onInputChange, onPasteAndDownload, onDownload)
             }
             item(key = "title") {
                 Text(
@@ -158,7 +153,6 @@ private fun LinkCard(
     onInputChange: (String) -> Unit,
     onPasteAndDownload: () -> Unit,
     onDownload: () -> Unit,
-    onOpenSettings: () -> Unit,
 ) {
     val focus = LocalFocusManager.current
     val resolving = state == DownloadState.Resolving
@@ -272,63 +266,24 @@ private fun LinkCard(
                     fontWeight = FontWeight.Bold,
                 )
             }
-            AnimatedVisibility(visible = state is DownloadState.Failed || state is DownloadState.Queued) {
-                ResultMessage(state, onOpenSettings)
-            }
-        }
-    }
-}
-
-@Composable
-private fun ResultMessage(state: DownloadState, onOpenSettings: () -> Unit) {
-    val message = when (state) {
-        is DownloadState.Failed -> stringResource(state.message)
-        is DownloadState.Queued -> stringResource(R.string.download_queued, state.fileName)
-        else -> return
-    }
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        modifier = Modifier
-            .fillMaxWidth()
-            .semantics { liveRegion = LiveRegionMode.Polite },
-    ) {
-        Text(message, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-        if (state is DownloadState.Failed && state.needsService) {
-            TextButton(
-                onClick = onOpenSettings,
-                colors = ButtonDefaults.textButtonColors(contentColor = Brand.Mint),
-            ) {
-                Text(stringResource(R.string.connect_action), fontWeight = FontWeight.Bold)
-            }
-        }
-    }
-}
-
-@Composable
-private fun ConnectHint(onOpenSettings: () -> Unit) {
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainer,
-        shape = MaterialTheme.shapes.large,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Row(
-            Modifier.padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
+            val message = resultMessage(state)
+            AnimatedVisibility(visible = message != null) {
                 Text(
-                    stringResource(R.string.connect_title),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Text(
-                    stringResource(R.string.connect_body),
+                    message.orEmpty(),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                 )
             }
-            TextButton(onClick = onOpenSettings) { Text(stringResource(R.string.connect_action)) }
         }
     }
+}
+
+@Composable
+private fun resultMessage(state: DownloadState): String? = when (state) {
+    is DownloadState.Failed -> stringResource(state.message)
+    is DownloadState.Queued -> stringResource(R.string.download_queued, state.fileName)
+    DownloadState.PageStarted -> stringResource(R.string.page_started)
+    DownloadState.Idle, DownloadState.Resolving -> null
 }
 
 /** Yazılan linkin türünü, düğmeye basılmadan önce gösterir. */

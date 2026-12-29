@@ -50,7 +50,6 @@ class MainActivity : ComponentActivity() {
                         input = downloads.input,
                         state = state,
                         downloads = items,
-                        showConnectHint = settings.isConnected == false,
                         onInputChange = downloads::edit,
                         onPasteAndDownload = ::pasteAndDownload,
                         onDownload = { downloads.download(downloads.input) },

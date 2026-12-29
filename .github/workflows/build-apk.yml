@@ -51,7 +51,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      VERSION: 2.0.${{ github.run_number }}
+      VERSION: 3.0.${{ github.run_number }}
     steps:
       - name: APK'yı Releases bölümüne ekle
         run: |

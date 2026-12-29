@@ -35,22 +35,24 @@ izni verin. Android 10 veya üzeri gerekir.
 
 | Link | Çalışır mı? |
 | --- | --- |
-| Doğrudan dosya (`.mp4`, `.jpg`, `.png`, `.webp`, `.mp3` …) | ✅ Hemen |
-| Uzantısı olmayan ama medya dosyası açan link | ✅ Türü otomatik anlaşılır |
-| Instagram, YouTube ve X gönderileri | ⚙️ Çözümleme servisi bağlarsanız |
-| Sıradan web sayfası | ❌ İçinde medya aranmaz |
-| DRM korumalı veya erişiminiz olmayan içerik | ❌ İndirilmez |
+| YouTube videosu ve Shorts | ✅ 1080p'ye kadar, sesiyle birlikte |
+| Instagram Reels ve videolu gönderi | ✅ Herkese açıksa |
+| X (Twitter) videosu | ✅ Herkese açıksa |
+| [yt-dlp'nin desteklediği](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) diğer siteler | 🟡 Siteye göre değişir |
+| Doğrudan dosya (`.mp4`, `.jpg`, `.png`, `.mp3` …) | ✅ Hemen |
+| Instagram ve X'teki fotoğraflar | ❌ Yalnızca videolar |
+| Gizli hesap, giriş isteyen veya DRM korumalı içerik | ❌ |
 
-> [!IMPORTANT]
-> Instagram, YouTube ve X, video dosyasının adresini linkte vermez. TapFetch bu siteleri kazımaz ve
-> korumalarını aşmaz; linki, sizin **Ayarlar**'a girdiğiniz yetkili servise sorar. Projeyle birlikte
-> hazır bir servis gelmez.
+> [!NOTE]
+> Siteler sık değişir ve bazen "bot olmadığını doğrula" kontrolü çıkarır. TapFetch bunu atlatmaya
+> çalışmaz; daha sonra veya başka bir ağda yeniden deneyin. Uzun videolarda
+> başka uygulamaya geçebilirsiniz ama bitene kadar TapFetch'i son uygulamalardan kapatmayın.
 
 ## Özellikler
 
 - **Canlı indirme listesi:** ilerleme, boyut, iptal, yeniden deneme, açma, paylaşma ve silme
 - **Link tanıma:** yazdığınız linkin türünü indirmeden önce gösterir
-- **Kopmaya dayanıklı:** kesilen indirmeyi Android'in indirme yöneticisi sürdürür veya yeniden dener
+- **Arka planda sürer:** başka uygulamaya geçebilirsiniz; bitince sistem bildirir
 - **Açık ve koyu tema**, Türkçe ve İngilizce
 - **Anlaşılır hatalar:** neyin olmadığını ve ne yapabileceğinizi söyler
 
@@ -58,11 +60,15 @@ izni verin. Android 10 veya üzeri gerekir.
 
 - Tek izin `INTERNET`. Depolama, galeri ve bildirim izni istenmez.
 - Pano yalnızca **Yapıştır**'a dokunduğunuzda okunur.
-- Sosyal medya linkleri yalnızca sizin girdiğiniz servise, izleme parametreleri silinerek gönderilir.
-- API anahtarı Android Keystore ile şifrelenir ve yedeklere girmez.
-- Yalnızca `https` kullanılır.
+- Linkler doğrudan telefonunuzdan açılır; arada bir TapFetch sunucusu yoktur. Site, tarayıcıyla
+  girdiğinizde olduğu gibi IP adresinizi görür.
+- Hesabınıza giriş yapılmaz, çerez kullanılmaz.
+- yt-dlp ilk kullanımda ve sonra günde bir, kendi GitHub sayfasından güncellenir.
 
-## Çözümleme servisi
+## Çözümleme servisi (isteğe bağlı)
+
+TapFetch bunsuz çalışır. Kendi servisiniz varsa Instagram, YouTube ve X linkleri telefonda açılmak
+yerine ona gönderilir.
 
 Servisiniz tek bir istek türünü karşılamalıdır. Ayarlar'a adresi yazın (`/resolve` otomatik eklenir)
 ve **Bağlantıyı dene**'ye dokunun.
@@ -99,16 +105,15 @@ Authorization: Bearer <API anahtarı, girildiyse>
 flowchart LR
     A[Pano veya Paylaş] --> B{Link türü}
     B -->|Medya dosyası| E[Android DownloadManager]
-    B -->|Uzantısız| C[Sunucuya türünü sor]
-    B -->|Instagram, YouTube, X| D[Çözümleme servisiniz]
-    C --> E
-    D --> E
-    E --> F[İndirilenler klasörü]
+    B -->|Sayfa| C[Telefondaki yt-dlp]
+    C --> D[Görüntü ve sesi birleştir]
+    D --> F[İndirilenler klasörü]
+    E --> F
 ```
 
 | Klasör | İçerik |
 | --- | --- |
-| [`data/`](app/src/main/java/app/tapfetch/data) | Link tanıma, çözümleme, indirme, ayarlar |
+| [`data/`](app/src/main/java/app/tapfetch/data) | Link tanıma, yt-dlp, birleştirme, indirme, ayarlar |
 | [`ui/`](app/src/main/java/app/tapfetch/ui) | Compose ekranları ve ViewModel'ler |
 | [`test/`](app/src/test/java/app/tapfetch) | Birim testleri |
 
@@ -121,11 +126,20 @@ JDK 17+ ve Android SDK ile:
 ./gradlew testDebugUnitTest    # testler
 ```
 
+Emülatörde denemek için `-PemulatorAbi` ekleyin.
+
 `main` dalına her `push`, GitHub Actions'ta yeni bir APK derler ve Releases'ta yayınlar.
 APK'lar debug anahtarıyla imzalanır ve anahtar her derlemede değişir; yeni sürümü kurmadan önce
 eskisini kaldırın.
 
 ## Sorumlu kullanım
 
-Yalnızca size ait olan veya indirme izniniz bulunan içerikleri indirin; ilgili sitenin kullanım
-koşullarına uyun.
+Yalnızca size ait olan veya indirme izniniz bulunan içerikleri indirin. YouTube, Instagram ve X'in
+kullanım koşulları izinsiz indirmeyi yasaklayabilir; sorumluluk kullanıcıdadır. TapFetch bu
+şirketlerle bağlantılı değildir.
+
+## Lisans
+
+[GPL-3.0](LICENSE). Uygulama, aynı lisanslı
+[youtubedl-android](https://github.com/yausername/youtubedl-android) kitaplığını ve
+[yt-dlp](https://github.com/yt-dlp/yt-dlp)'yi kullanır.

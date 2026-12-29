@@ -18,7 +18,19 @@ android {
         minSdk = 29
         targetSdk = 35
         versionCode = buildNumber
-        versionName = "2.0.$buildNumber"
+        versionName = "3.0.$buildNumber"
+    }
+
+    defaultConfig {
+        ndk {
+            // Telefonlar ARM kullanır; emülatör için -PemulatorAbi ile derleyin.
+            abiFilters += if (project.hasProperty("emulatorAbi")) listOf("x86_64") else listOf("arm64-v8a", "armeabi-v7a")
+        }
+    }
+
+    packaging {
+        // yt-dlp'nin Python'u çalıştırılabilir dosya olarak diske açılmalıdır.
+        jniLibs.useLegacyPackaging = true
     }
 
     compileOptions {
@@ -47,6 +59,9 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.9.1")
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.9.1")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
+
+    // GPL-3.0: uygulamanın lisansını da belirler.
+    implementation("io.github.junkfood02.youtubedl-android:library:0.18.1")
 
     testImplementation("junit:junit:4.13.2")
     // android.jar içindeki org.json yalnızca boş gövdelerden oluşur; JVM testleri gerçeğini ister.

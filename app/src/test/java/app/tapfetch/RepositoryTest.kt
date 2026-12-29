@@ -67,9 +67,11 @@ class RepositoryTest {
         )
         assertEquals(
             failure(ResolveError.NOT_MEDIA),
-            resolve(url, probe = { ProbeResult(200, "text/html; charset=utf-8", null) }),
+            resolve(url, probe = { ProbeResult(200, "application/pdf", null) }),
         )
-        assertEquals(failure(ResolveError.LINK_DENIED), resolve(url, probe = { ProbeResult(403, null, null) }))
+        listOf(ProbeResult(200, "text/html; charset=utf-8", null), ProbeResult(403, null, null)).forEach {
+            assertEquals(ResolveResult.Page(url), resolve(url, probe = { it }))
+        }
         assertEquals(failure(ResolveError.NOT_FOUND), resolve(url, probe = { ProbeResult(404, null, null) }))
         assertEquals(failure(ResolveError.LINK_UNREACHABLE), resolve(url, probe = { throw IOException() }))
     }
@@ -127,8 +129,8 @@ class RepositoryTest {
     }
 
     @Test
-    fun `API tanimli degilse istek atilmaz`() {
-        assertEquals(failure(ResolveError.API_NOT_CONFIGURED), resolve(settings = ResolverSettings()))
+    fun `API tanimli degilse sosyal baglanti sayfa sayilir`() {
+        assertEquals(ResolveResult.Page(post), resolve(settings = ResolverSettings()))
         assertEquals(0, calls.size)
     }
 

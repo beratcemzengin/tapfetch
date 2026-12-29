@@ -50,6 +50,7 @@ class ShareReceiverActivity : ComponentActivity() {
                 when (state) {
                     is DownloadState.Queued ->
                         finishWith(getString(R.string.download_queued, state.fileName))
+                    DownloadState.PageStarted -> finishWith(getString(R.string.page_started))
                     is DownloadState.Failed -> finishWith(getString(state.message))
                     DownloadState.Idle, DownloadState.Resolving -> Unit
                 }

@@ -35,15 +35,9 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
     var status by mutableStateOf(SettingsStatus.NONE)
         private set
 
-    /** Kayıtlı bir servis var mı; okunana kadar null. */
-    var isConnected by mutableStateOf<Boolean?>(null)
-        private set
-
     init {
         viewModelScope.launch {
-            val saved = app.settings.load()
-            form = saved
-            isConnected = saved.endpoint.isNotEmpty()
+            form = app.settings.load()
         }
     }
 
@@ -62,7 +56,6 @@ class SettingsViewModel(application: Application) : AndroidViewModel(application
         viewModelScope.launch {
             status = try {
                 app.settings.save(cleaned)
-                isConnected = cleaned.endpoint.isNotEmpty()
                 SettingsStatus.SAVED
             } catch (e: GeneralSecurityException) {
                 SettingsStatus.SAVE_FAILED

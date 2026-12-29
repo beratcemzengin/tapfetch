@@ -19,10 +19,10 @@ sealed interface DownloadState {
     data object Idle : DownloadState
     data object Resolving : DownloadState
     data class Queued(val fileName: String) : DownloadState
-    data class Failed(
-        @param:StringRes val message: Int,
-        val needsService: Boolean = false,
-    ) : DownloadState
+
+    /** Sayfadaki video aranıyor; ilerleme indirme listesinde görünür. */
+    data object PageStarted : DownloadState
+    data class Failed(@param:StringRes val message: Int) : DownloadState
 }
 
 /** Ana ekran ve paylaşım ekranının ortak "çözümle ve kuyruğa ekle" akışı. */
@@ -45,10 +45,12 @@ class DownloadViewModel(application: Application) : AndroidViewModel(application
         mutableState.value = DownloadState.Resolving
         viewModelScope.launch {
             mutableState.value = when (val result = app.resolver.resolve(sharedText)) {
-                is ResolveResult.Failure -> DownloadState.Failed(
-                    message = result.error.message(),
-                    needsService = result.error == ResolveError.API_NOT_CONFIGURED,
-                )
+                is ResolveResult.Failure -> DownloadState.Failed(result.error.message())
+                is ResolveResult.Page -> {
+                    app.pages.start(result.url)
+                    input = ""
+                    DownloadState.PageStarted
+                }
                 is ResolveResult.Success -> if (app.downloader.enqueue(result.media)) {
                     input = ""
                     DownloadState.Queued(result.media.fileName)
@@ -61,14 +63,17 @@ class DownloadViewModel(application: Application) : AndroidViewModel(application
 }
 
 @StringRes
-private fun ResolveError.message(): Int = when (this) {
+fun ResolveError.message(): Int = when (this) {
     ResolveError.NO_LINK -> R.string.error_no_link
     ResolveError.INSECURE_LINK -> R.string.error_insecure_link
     ResolveError.UNSUPPORTED_LINK -> R.string.error_unsupported_link
     ResolveError.NOT_MEDIA -> R.string.error_not_media
     ResolveError.LINK_UNREACHABLE -> R.string.error_link_unreachable
-    ResolveError.LINK_DENIED -> R.string.error_link_denied
-    ResolveError.API_NOT_CONFIGURED -> R.string.error_api_not_configured
+    ResolveError.LOGIN_REQUIRED -> R.string.error_login_required
+    ResolveError.BOT_CHECK -> R.string.error_bot_check
+    ResolveError.NO_VIDEO -> R.string.error_no_video
+    ResolveError.PAGE_FAILED -> R.string.error_page_failed
+    ResolveError.SAVE_FAILED -> R.string.error_save_failed
     ResolveError.DRM_PROTECTED -> R.string.error_drm
     ResolveError.ACCESS_DENIED -> R.string.error_access_denied
     ResolveError.NOT_FOUND -> R.string.error_not_found

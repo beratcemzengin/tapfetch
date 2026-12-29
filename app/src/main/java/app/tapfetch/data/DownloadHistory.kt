@@ -26,8 +26,10 @@ data class DownloadItem(
     val totalBytes: Long,
     /** DownloadManager bekleme veya hata nedeni; sunucu hatalarında HTTP durum kodu. */
     val reason: Int,
+    /** Uygulamanın kendi indirdiği sayfalarda hata nedeni. */
+    val error: ResolveError? = null,
 ) {
-    enum class Status { PENDING, RUNNING, WAITING, DONE, FAILED }
+    enum class Status { RESOLVING, PENDING, RUNNING, WAITING, SAVING, DONE, FAILED }
 
     val isActive get() = status != Status.DONE && status != Status.FAILED
 }

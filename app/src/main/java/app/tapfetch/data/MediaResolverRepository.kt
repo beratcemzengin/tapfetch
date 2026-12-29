@@ -15,6 +15,8 @@ data class ResolvedMedia(val url: String, val fileName: String, val mimeType: St
 
 sealed interface ResolveResult {
     data class Success(val media: ResolvedMedia) : ResolveResult
+    /** Medya adresi bilinmeyen sayfa; içindeki videoyu [PageDownloader] bulur. */
+    data class Page(val url: String) : ResolveResult
     data class Failure(val error: ResolveError) : ResolveResult
 }
 
@@ -24,8 +26,11 @@ enum class ResolveError {
     UNSUPPORTED_LINK,
     NOT_MEDIA,
     LINK_UNREACHABLE,
-    LINK_DENIED,
-    API_NOT_CONFIGURED,
+    LOGIN_REQUIRED,
+    BOT_CHECK,
+    NO_VIDEO,
+    PAGE_FAILED,
+    SAVE_FAILED,
     DRM_PROTECTED,
     ACCESS_DENIED,
     NOT_FOUND,
@@ -36,8 +41,8 @@ enum class ResolveError {
 }
 
 /**
- * Doğrudan medya bağlantılarını olduğu gibi kabul eder, uzantısızların türünü sunucuya sorar, sosyal platform bağlantılarını ise
- * kullanıcının tanımladığı yetkili API'ye sorar. Platformlara kendisi hiç istek atmaz.
+ * Doğrudan medya bağlantılarını olduğu gibi kabul eder, uzantısızların türünü sunucuya sorar.
+ * Sosyal platform bağlantılarını, tanımlıysa kullanıcının API'sine sorar; değilse sayfa sayar.
  */
 class DefaultMediaResolverRepository(
     private val settings: SettingsSource,
@@ -60,15 +65,10 @@ class DefaultMediaResolverRepository(
         } catch (e: IOException) {
             return ResolveResult.Failure(ResolveError.LINK_UNREACHABLE)
         }
-        if (found.code !in 200..299) {
-            return ResolveResult.Failure(
-                when (found.code) {
-                    401, 403, 451 -> ResolveError.LINK_DENIED
-                    404, 410 -> ResolveError.NOT_FOUND
-                    else -> ResolveError.LINK_UNREACHABLE
-                },
-            )
-        }
+        if (found.code == 404 || found.code == 410) return ResolveResult.Failure(ResolveError.NOT_FOUND)
+        // Bazı siteler basit istekleri reddeder ama sayfaları yine de çözülebilir.
+        val isPage = found.contentType == null || found.contentType.startsWith("text/html", ignoreCase = true)
+        if (found.code !in 200..299 || isPage) return ResolveResult.Page(url)
         val name = found.fileName ?: LinkParser.lastSegment(uri)
         val mime = MediaTypes.resolveMime(found.contentType, name)
             ?: return ResolveResult.Failure(ResolveError.NOT_MEDIA)
@@ -78,7 +78,7 @@ class DefaultMediaResolverRepository(
     private suspend fun resolveWithApi(url: String): ResolveResult {
         val config = settings.load()
         val endpoint = ResolverEndpoint.normalize(config.endpoint)
-            ?: return ResolveResult.Failure(ResolveError.API_NOT_CONFIGURED)
+            ?: return ResolveResult.Page(url)
 
         val response = try {
             api.resolve(endpoint, config.apiKey, url)

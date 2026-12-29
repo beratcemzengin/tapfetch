@@ -186,6 +186,8 @@ private fun statusText(item: DownloadItem): String {
     val context = LocalContext.current
     fun size(bytes: Long) = Formatter.formatShortFileSize(context, bytes.coerceAtLeast(0))
     return when (item.status) {
+        Status.RESOLVING -> stringResource(R.string.status_resolving)
+        Status.SAVING -> stringResource(R.string.status_saving)
         Status.PENDING -> stringResource(R.string.status_pending)
         Status.WAITING -> stringResource(
             if (item.reason == DownloadManager.PAUSED_WAITING_TO_RETRY) {
@@ -203,7 +205,7 @@ private fun statusText(item: DownloadItem): String {
             R.string.status_done,
             size(if (item.totalBytes > 0) item.totalBytes else item.downloadedBytes),
         )
-        Status.FAILED -> when (item.reason) {
+        Status.FAILED -> if (item.error != null) stringResource(item.error.message()) else when (item.reason) {
             in 400..599 -> stringResource(R.string.status_failed_http, item.reason)
             DownloadManager.ERROR_INSUFFICIENT_SPACE -> stringResource(R.string.status_failed_space)
             else -> stringResource(R.string.status_failed)

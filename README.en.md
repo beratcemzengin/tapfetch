@@ -18,16 +18,22 @@ folder. No ads, no accounts, no tracking, and no access to your files.
 
 | Link | Works? |
 | --- | --- |
-| Direct file (`.mp4`, `.jpg`, `.png`, `.webp`, `.mp3` …) | ✅ Right away |
-| Link without an extension that opens a media file | ✅ Type is detected |
-| Instagram, YouTube and X posts | ⚙️ With a resolver service you connect |
-| Ordinary web page | ❌ |
-| DRM-protected or inaccessible content | ❌ |
+| YouTube videos and Shorts | ✅ Up to 1080p, with sound |
+| Instagram Reels and video posts | ✅ If public |
+| X (Twitter) videos | ✅ If public |
+| Other sites [supported by yt-dlp](https://github.com/yt-dlp/yt-dlp/blob/master/supportedsites.md) | 🟡 Varies by site |
+| Direct file (`.mp4`, `.jpg`, `.png`, `.mp3` …) | ✅ Right away |
+| Photos on Instagram and X | ❌ Videos only |
+| Private, sign-in-only or DRM-protected content | ❌ |
 
-TapFetch doesn't scrape these sites or bypass their protections. It asks the authorized service you
-enter in **Settings**; no service is included.
+Sites change often and sometimes ask for a bot check. TapFetch doesn't try to get around it; try
+again later or on another network. You can switch apps during a long download, but don't swipe
+TapFetch away until it finishes.
 
-## Resolver service
+## Resolver service (optional)
+
+TapFetch works without one. If you enter your own, Instagram, YouTube and X links go to it instead of
+being opened on your phone.
 
 `POST /resolve` with `{ "url": "…" }` and, if set, `Authorization: Bearer <key>`. Expected response:
 
@@ -45,12 +51,19 @@ enter in **Settings**; no service is included.
 
 ## Privacy
 
-The only permission is `INTERNET`. The clipboard is read only when you tap Paste, and the API key is
-encrypted with Android Keystore.
+The only permission is `INTERNET`. The clipboard is read only when you tap Paste. Links are opened
+directly from your phone, with no TapFetch server in between, no sign-in and no cookies. yt-dlp
+updates itself from its GitHub page once a day.
 
 ## Build
 
-With JDK 17+ and the Android SDK: `./gradlew assembleDebug`. Every push to `main` publishes a new APK.
-Builds are signed with a debug key that changes each time, so uninstall the old version first.
+With JDK 17+ and the Android SDK: `./gradlew assembleDebug` (add `-PemulatorAbi` for an emulator).
+Every push to `main` publishes a new APK. Builds are signed with a debug key that changes each time,
+so uninstall the old version first.
 
-Only download content you own or have permission to download.
+## Responsible use and license
+
+Only download content you own or have permission to download, and follow each site's terms. TapFetch
+is not affiliated with these companies. Licensed under [GPL-3.0](LICENSE); built on
+[youtubedl-android](https://github.com/yausername/youtubedl-android) and
+[yt-dlp](https://github.com/yt-dlp/yt-dlp).

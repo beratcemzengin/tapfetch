@@ -11,9 +11,6 @@
     <string name="kind_file">Medya dosyası</string>
     <string name="kind_other">Kontrol edilecek</string>
     <string name="download_queued">İndirme başladı: %1$s</string>
-    <string name="connect_title">Instagram, YouTube ve X</string>
-    <string name="connect_body">Bu linklerden indirmek için çözümleme servisinizi bağlayın.</string>
-    <string name="connect_action">Bağla</string>
 
     <string name="downloads">İndirilenler</string>
     <string name="downloads_empty">Henüz bir şey yok. İndirdiğiniz dosyalar burada ve İndirilenler klasöründe görünür.</string>
@@ -40,8 +37,6 @@
 
     <string name="settings">Ayarlar</string>
     <string name="back">Geri</string>
-    <string name="settings_api_title">Çözümleme servisi</string>
-    <string name="settings_api_description">Instagram, YouTube ve X linkleri yalnızca buraya girdiğiniz servise gönderilir. Kullanım yetkiniz olan bir servisi, indirme hakkınız olan içerikler için kullanın.</string>
     <string name="settings_endpoint">Servis adresi</string>
     <string name="settings_endpoint_support">/resolve otomatik eklenir</string>
     <string name="settings_endpoint_error">Geçerli bir https:// adresi girin</string>
@@ -64,10 +59,8 @@
     <string name="error_no_link">Link bulunamadı. Bir link kopyalayıp tekrar deneyin.</string>
     <string name="error_insecure_link">Yalnızca https:// linkleri indirilebilir.</string>
     <string name="error_unsupported_link">Bu link bir gönderiye veya videoya ait değil.</string>
-    <string name="error_not_media">Bu link medya dosyası değil, web sayfası açıyor.</string>
+    <string name="error_not_media">Bu link medya olmayan bir dosya açıyor.</string>
     <string name="error_link_unreachable">Link açılamadı. Linki ve bağlantınızı kontrol edin.</string>
-    <string name="error_link_denied">Site bu linke erişime izin vermedi.</string>
-    <string name="error_api_not_configured">Bu linki indirmek için Ayarlar’dan çözümleme servisi bağlayın.</string>
     <string name="error_drm">Bu içerik DRM korumalı, indirilemez.</string>
     <string name="error_access_denied">Bu içeriğe erişiminiz yok ya da API anahtarı yanlış.</string>
     <string name="error_not_found">İçerik bulunamadı veya kaldırılmış.</string>
@@ -76,4 +69,14 @@
     <string name="error_server">Çözümleme servisi bu linki işleyemedi.</string>
     <string name="error_invalid_response">Çözümleme servisi geçersiz yanıt gönderdi.</string>
     <string name="error_download_manager">Android indirme yöneticisi isteği reddetti.</string>
+    <string name="page_started">Video alınıyor. İlerlemesi TapFetch’te.</string>
+    <string name="status_resolving">Video bulunuyor…</string>
+    <string name="status_saving">Kaydediliyor…</string>
+    <string name="error_login_required">Site giriş istiyor. TapFetch yalnızca herkese açık gönderileri indirir.</string>
+    <string name="error_no_video">Bu linkte video bulunamadı.</string>
+    <string name="error_page_failed">Video bu siteden alınamadı. Yeniden denemek için dokunun.</string>
+    <string name="error_save_failed">Dosya kaydedilemedi. Depolama alanınızı kontrol edin.</string>
+    <string name="settings_api_title">Çözümleme servisi (isteğe bağlı)</string>
+    <string name="settings_api_description">TapFetch bu alan boşken de çalışır. Kendi servisinizi girerseniz Instagram, YouTube ve X linkleri telefonda açılmak yerine ona gönderilir.</string>
+    <string name="error_bot_check">Site bu ağda bot doğrulaması istiyor. Daha sonra veya başka bir ağda deneyin.</string>
 </resources>
