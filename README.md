@@ -1,33 +1,71 @@
-# Medya İndirici
+<p align="center"><img src="docs/banner.png" alt="TapFetch: Linki bırak. Dosya senin."></p>
 
-Kotlin ve Jetpack Compose ile yazılmış, tek izni `INTERNET` olan medya indirme istemcisi
-(minSdk 29, targetSdk 35). Dosyalar sistemin DownloadManager servisiyle `Downloads` klasörüne iner.
+<p align="center">
+  <a href="https://github.com/beratcemzengin/tapfetch/releases/latest"><img alt="Son sürüm" src="https://img.shields.io/github/v/release/beratcemzengin/tapfetch?label=s%C3%BCr%C3%BCm&color=2B4BFF"></a>
+  <a href="https://github.com/beratcemzengin/tapfetch/actions/workflows/build-apk.yml"><img alt="Derleme durumu" src="https://img.shields.io/github/actions/workflow/status/beratcemzengin/tapfetch/build-apk.yml?branch=main&label=derleme"></a>
+  <img alt="Android 10 ve üzeri" src="https://img.shields.io/badge/Android-10%2B-35E0A1">
+  <img alt="Kotlin ve Jetpack Compose" src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF">
+</p>
 
-## APK alma (Android Studio gerekmez)
+<p align="center"><b>Türkçe</b> · <a href="README.en.md">English</a></p>
 
-[Son sürümün sayfasından](https://github.com/beratcemzengin/medya-indirici/releases/latest) `.apk`
-dosyasını telefona indirip kurun.
+TapFetch, linkini verdiğiniz video, fotoğraf ve sesleri telefonunuzun **İndirilenler** klasörüne
+kaydeden bir Android uygulamasıdır. Reklam, hesap ve takip yoktur; dosyalarınıza erişim izni istemez.
 
-`main` dalına her `push` yeni bir APK derler ve Releases bölümünde yayınlar. Elle başlatmak için
-**Actions → Build APK → Run workflow**.
+## İndir
 
-Her derleme yeni bir debug anahtarıyla imzalanır; yeni sürümü kurmadan önce eskisini kaldırın.
+**[En son APK'yı indir →](https://github.com/beratcemzengin/tapfetch/releases/latest)**
 
-## Kullanım
+Sayfadaki `tapfetch-….apk` dosyasına dokunun ve açın. Android sorarsa tarayıcınıza uygulama yükleme
+izni verin. Android 10 veya üzeri gerekir.
 
-- **Paylaş menüsü:** Başka bir uygulamada Paylaş → **Medyayı indir**.
-- **Ana ekran:** Bağlantıyı kopyalayın, **Yapıştır ve İndir**'e dokunun.
+## Ekranlar
 
-| Bağlantı | Davranış |
+| Ana ekran | Koyu tema | Ayarlar |
+| :---: | :---: | :---: |
+| <img src="docs/ekran-ana.png" width="240" alt="Açık temada ana ekran ve süren bir indirme"> | <img src="docs/ekran-koyu.png" width="240" alt="Koyu temada ana ekran ve tamamlanan indirmeler"> | <img src="docs/ekran-ayarlar.png" width="240" alt="Çözümleme servisi ayarları"> |
+
+## Nasıl kullanılır?
+
+**Uygulamadan:** Linki kopyalayın, TapFetch'i açın, **Yapıştır ve indir**'e dokunun.
+
+**Başka bir uygulamadan:** **Paylaş** → **TapFetch ile indir**. Uygulama açılmadan indirme başlar.
+
+## Hangi linkler çalışır?
+
+| Link | Çalışır mı? |
 | --- | --- |
-| Doğrudan medya dosyası (`.mp4`, `.jpg`, `.png`, `.webp` vb.) | Hemen indirilir |
-| Instagram, YouTube, X gönderisi | Ayarlar'daki Media Resolver API'ye sorulur |
-| Diğerleri ve `http://` | Reddedilir |
+| Doğrudan dosya (`.mp4`, `.jpg`, `.png`, `.webp`, `.mp3` …) | ✅ Hemen |
+| Uzantısı olmayan ama medya dosyası açan link | ✅ Türü otomatik anlaşılır |
+| Instagram, YouTube ve X gönderileri | ⚙️ Çözümleme servisi bağlarsanız |
+| Sıradan web sayfası | ❌ İçinde medya aranmaz |
+| DRM korumalı veya erişiminiz olmayan içerik | ❌ İndirilmez |
 
-## Media Resolver API
+> [!IMPORTANT]
+> Instagram, YouTube ve X, video dosyasının adresini linkte vermez. TapFetch bu siteleri kazımaz ve
+> korumalarını aşmaz; linki, sizin **Ayarlar**'a girdiğiniz yetkili servise sorar. Projeyle birlikte
+> hazır bir servis gelmez.
 
-Uygulama bir API servisi içermez ve platformlara kendisi bağlanmaz. Ayarlar'a yetkili olduğunuz
-servisin `https://` adresini girin; `/resolve` otomatik eklenir.
+## Özellikler
+
+- **Canlı indirme listesi:** ilerleme, boyut, iptal, yeniden deneme, açma, paylaşma ve silme
+- **Link tanıma:** yazdığınız linkin türünü indirmeden önce gösterir
+- **Kopmaya dayanıklı:** kesilen indirmeyi Android'in indirme yöneticisi sürdürür veya yeniden dener
+- **Açık ve koyu tema**, Türkçe ve İngilizce
+- **Anlaşılır hatalar:** neyin olmadığını ve ne yapabileceğinizi söyler
+
+## Gizlilik
+
+- Tek izin `INTERNET`. Depolama, galeri ve bildirim izni istenmez.
+- Pano yalnızca **Yapıştır**'a dokunduğunuzda okunur.
+- Sosyal medya linkleri yalnızca sizin girdiğiniz servise, izleme parametreleri silinerek gönderilir.
+- API anahtarı Android Keystore ile şifrelenir ve yedeklere girmez.
+- Yalnızca `https` kullanılır.
+
+## Çözümleme servisi
+
+Servisiniz tek bir istek türünü karşılamalıdır. Ayarlar'a adresi yazın (`/resolve` otomatik eklenir)
+ve **Bağlantıyı dene**'ye dokunun.
 
 ```http
 POST /resolve
@@ -46,12 +84,48 @@ Authorization: Bearer <API anahtarı, girildiyse>
 }
 ```
 
-- `directMediaUrl` (`https`) ve `isDrmProtected` zorunludur. `isDrmProtected` eksikse veya `true`
-  ise indirme yapılmaz.
-- `mimeType`, `video/*`, `image/*` veya `audio/*` olmalıdır. Boşsa dosya uzantısından belirlenir.
-- `directMediaUrl` ek başlık veya çerez gerektirmemelidir; DownloadManager'a olduğu gibi verilir.
-- `401`, `403`, `451` erişim reddi; `404`, `410` bulunamadı; `429` istek sınırı olarak gösterilir.
+| Alan | Kural |
+| --- | --- |
+| `directMediaUrl` | Zorunlu, `https`. Ek başlık veya çerez istememelidir. |
+| `isDrmProtected` | Zorunlu. `true` ise veya alan yoksa indirilmez. |
+| `mimeType` | `video/*`, `image/*` veya `audio/*`. Boşsa uzantıdan bulunur. |
+| `fileName` | İsteğe bağlı. |
 
-## Yerel derleme
+`401`, `403` ve `451` erişim reddi, `404` ve `410` bulunamadı, `429` istek sınırı olarak gösterilir.
 
-JDK 17+ ve Android SDK ile: `./gradlew assembleDebug`. Testler: `./gradlew testDebugUnitTest`.
+## Nasıl çalışır?
+
+```mermaid
+flowchart LR
+    A[Pano veya Paylaş] --> B{Link türü}
+    B -->|Medya dosyası| E[Android DownloadManager]
+    B -->|Uzantısız| C[Sunucuya türünü sor]
+    B -->|Instagram, YouTube, X| D[Çözümleme servisiniz]
+    C --> E
+    D --> E
+    E --> F[İndirilenler klasörü]
+```
+
+| Klasör | İçerik |
+| --- | --- |
+| [`data/`](app/src/main/java/app/tapfetch/data) | Link tanıma, çözümleme, indirme, ayarlar |
+| [`ui/`](app/src/main/java/app/tapfetch/ui) | Compose ekranları ve ViewModel'ler |
+| [`test/`](app/src/test/java/app/tapfetch) | Birim testleri |
+
+## Geliştirme
+
+JDK 17+ ve Android SDK ile:
+
+```bash
+./gradlew assembleDebug        # APK
+./gradlew testDebugUnitTest    # testler
+```
+
+`main` dalına her `push`, GitHub Actions'ta yeni bir APK derler ve Releases'ta yayınlar.
+APK'lar debug anahtarıyla imzalanır ve anahtar her derlemede değişir; yeni sürümü kurmadan önce
+eskisini kaldırın.
+
+## Sorumlu kullanım
+
+Yalnızca size ait olan veya indirme izniniz bulunan içerikleri indirin; ilgili sitenin kullanım
+koşullarına uyun.

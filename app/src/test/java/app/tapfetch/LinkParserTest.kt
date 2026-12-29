@@ -1,8 +1,8 @@
-package app.medya
+package app.tapfetch
 
-import app.medya.data.LinkParser
-import app.medya.data.ParsedLink
-import app.medya.data.ResolveError
+import app.tapfetch.data.LinkParser
+import app.tapfetch.data.ParsedLink
+import app.tapfetch.data.ResolveError
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -35,14 +35,27 @@ class LinkParserTest {
     }
 
     @Test
+    fun `http ve semasiz linkler https olur`() {
+        assertEquals("https://example.com/a.jpg", direct("http://example.com/a.jpg").url)
+        assertEquals("https://example.com/a.jpg", direct(" example.com/a.jpg ").url)
+        assertEquals("https://www.youtube.com/watch?v=abc", social("youtube.com/watch?v=abc"))
+        assertEquals(ResolveError.NO_LINK, error("bu bir cümle a/b"))
+    }
+
+    @Test
+    fun `turu belirsiz adres platform sayilmaz`() {
+        listOf("https://example.com/file?id=1", "https://instagram.com.evil.example/reel/ABC/").forEach {
+            assertEquals(it, (LinkParser.parse(it) as ParsedLink.Unknown).uri.toString())
+        }
+    }
+
+    @Test
     fun `gecersiz baglantilar dogru nedenle reddedilir`() {
         assertEquals(ResolveError.NO_LINK, error("merhaba"))
         assertEquals(ResolveError.NO_LINK, error(""))
         assertEquals(ResolveError.NO_LINK, error("https://instagram.com@evil.example/a.mp4"))
-        assertEquals(ResolveError.INSECURE_LINK, error("http://example.com/a.jpg"))
-        assertEquals(ResolveError.UNSUPPORTED_LINK, error("https://example.com/app.apk"))
+        assertEquals(ResolveError.INSECURE_LINK, error("http://example.com:8080/a.jpg"))
         assertEquals(ResolveError.UNSUPPORTED_LINK, error("https://www.instagram.com/username/"))
-        assertEquals(ResolveError.UNSUPPORTED_LINK, error("https://instagram.com.evil.example/reel/ABC/"))
         assertEquals(ResolveError.UNSUPPORTED_LINK, error("https://www.youtube.com/watch?list=1"))
     }
 }

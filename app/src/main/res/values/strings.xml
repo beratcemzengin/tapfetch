@@ -1,39 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Medya İndirici</string>
-    <string name="share_label">Medyayı indir</string>
+    <string name="app_name" translatable="false">TapFetch</string>
+    <string name="share_label">Download with TapFetch</string>
 
-    <string name="paste_and_download">Yapıştır ve İndir</string>
-    <string name="home_hint">Bir bağlantı kopyalayıp düğmeye dokunun ya da başka bir uygulamada Paylaş menüsünden “Medyayı indir”i seçin.</string>
-    <string name="home_supported">Doğrudan medya bağlantıları her zaman çalışır. Instagram, YouTube ve X bağlantıları için Ayarlar’da Media Resolver API tanımlayın.</string>
-    <string name="resolving">Bağlantı çözümleniyor…</string>
-    <string name="download_queued">İndirme başladı: %1$s</string>
+    <string name="hero_title">Drop a link.\nKeep the file.</string>
+    <string name="link_placeholder">Paste or type a link</string>
+    <string name="clear">Clear</string>
+    <string name="paste_and_download">Paste &amp; download</string>
+    <string name="download">Download</string>
+    <string name="resolving">Checking link…</string>
+    <string name="kind_file">Media file</string>
+    <string name="kind_other">Will be checked</string>
+    <string name="download_queued">Download started: %1$s</string>
+    <string name="connect_title">Instagram, YouTube and X</string>
+    <string name="connect_body">Connect your resolver service to download from these links.</string>
+    <string name="connect_action">Connect</string>
 
-    <string name="settings">Ayarlar</string>
-    <string name="back">Geri</string>
-    <string name="settings_api_title">Media Resolver API</string>
-    <string name="settings_api_description">Sosyal medya bağlantıları yalnızca burada tanımladığınız servise gönderilir. Yalnızca indirme yetkiniz olan içerikler için kullanın.</string>
-    <string name="settings_endpoint">API adresi</string>
-    <string name="settings_endpoint_hint">https://api.ornek.com</string>
-    <string name="settings_endpoint_support">Sonuna otomatik olarak /resolve eklenir.</string>
-    <string name="settings_endpoint_error">Geçerli bir https:// adresi girin.</string>
-    <string name="settings_key">API anahtarı (isteğe bağlı)</string>
-    <string name="settings_key_support">Cihazda şifreli saklanır, Authorization: Bearer başlığıyla gönderilir.</string>
-    <string name="settings_save">Kaydet</string>
-    <string name="settings_saved">Kaydedildi</string>
-    <string name="settings_save_failed">Ayarlar kaydedilemedi.</string>
+    <string name="downloads">Downloads</string>
+    <string name="downloads_empty">Nothing here yet. Files you download show up here and in your Downloads folder.</string>
+    <string name="status_pending">Waiting to start</string>
+    <string name="status_progress">%1$s of %2$s</string>
+    <string name="status_progress_unknown">%1$s downloaded</string>
+    <string name="status_waiting_network">Waiting for network</string>
+    <string name="status_retrying">Connection dropped, retrying soon</string>
+    <string name="status_done">Done · %1$s</string>
+    <string name="status_failed">Couldn’t download. Tap to retry.</string>
+    <string name="status_failed_http">Server refused the file (%1$d)</string>
+    <string name="status_failed_space">Not enough storage space</string>
+    <string name="more_options">Options for %1$s</string>
+    <string name="cancel_download">Cancel download</string>
+    <string name="retry">Try again</string>
+    <string name="open">Open</string>
+    <string name="share">Share</string>
+    <string name="delete">Delete</string>
+    <string name="delete_title">Delete this file?</string>
+    <string name="delete_body">%1$s will be removed from your device.</string>
+    <string name="cancel">Cancel</string>
+    <string name="remove_from_list">Remove from list</string>
+    <string name="error_no_app">No app can open this file.</string>
 
-    <!-- Android 12+ Toast metinlerini iki satırla sınırlar; hata metinleri kısa tutulmalıdır. -->
-    <string name="error_no_link">Geçerli bir bağlantı bulunamadı.</string>
-    <string name="error_insecure_link">Yalnızca https:// bağlantıları indirilebilir.</string>
-    <string name="error_unsupported_link">Bu bağlantı türü desteklenmiyor.</string>
-    <string name="error_api_not_configured">Önce Ayarlar’da Media Resolver API adresini tanımlayın.</string>
-    <string name="error_drm">Bu içerik DRM korumalı, indirilemez.</string>
-    <string name="error_access_denied">Bu içeriğe erişim yetkiniz yok ya da API anahtarı geçersiz.</string>
-    <string name="error_not_found">İçerik bulunamadı veya kaldırılmış.</string>
-    <string name="error_rate_limited">Çok fazla istek gönderildi. Biraz sonra tekrar deneyin.</string>
-    <string name="error_network">API servisine ulaşılamadı. Bağlantınızı kontrol edin.</string>
-    <string name="error_server">API servisi isteği işleyemedi.</string>
-    <string name="error_invalid_response">API servisinden geçersiz yanıt alındı.</string>
-    <string name="error_download_manager">İndirme başlatılamadı. Sistem indirme yöneticisini kontrol edin.</string>
+    <string name="settings">Settings</string>
+    <string name="back">Back</string>
+    <string name="settings_api_title">Resolver service</string>
+    <string name="settings_api_description">Instagram, YouTube and X links are sent only to the service you enter here. Use one you’re authorized to use, for content you have the right to download.</string>
+    <string name="settings_endpoint">Service address</string>
+    <string name="settings_endpoint_hint" translatable="false">https://api.example.com</string>
+    <string name="settings_endpoint_support">/resolve is added automatically</string>
+    <string name="settings_endpoint_error">Enter a valid https:// address</string>
+    <string name="settings_key">API key (optional)</string>
+    <string name="settings_key_support">Stored encrypted on this device</string>
+    <string name="settings_save">Save</string>
+    <string name="settings_saved">Saved</string>
+    <string name="settings_save_failed">Couldn’t save the settings</string>
+    <string name="settings_test">Test connection</string>
+    <string name="settings_testing">Testing…</string>
+    <string name="test_ok">The service responded.</string>
+    <string name="test_denied">The service rejected the API key.</string>
+    <string name="test_not_found">No /resolve endpoint at this address.</string>
+    <string name="test_server_error">The service responded with an error.</string>
+    <string name="test_unreachable">Couldn’t reach the service.</string>
+    <string name="settings_privacy_title">Privacy</string>
+    <string name="settings_privacy_body">No ads, no tracking, no accounts. The only permission is internet access, and the clipboard is read only when you tap Paste.</string>
+    <string name="settings_version">Version %1$s</string>
+
+    <!-- Android 12+ limits toasts to two lines; keep these short. -->
+    <string name="error_no_link">No link found. Copy a link and try again.</string>
+    <string name="error_insecure_link">Only https:// links can be downloaded.</string>
+    <string name="error_unsupported_link">This link isn’t a post or video.</string>
+    <string name="error_not_media">This link opens a web page, not a media file.</string>
+    <string name="error_link_unreachable">Couldn’t open this link. Check it and your connection.</string>
+    <string name="error_link_denied">The site didn’t allow access to this link.</string>
+    <string name="error_api_not_configured">Connect a resolver service in Settings to download this link.</string>
+    <string name="error_drm">This content is DRM-protected and can’t be downloaded.</string>
+    <string name="error_access_denied">You don’t have access to this, or the API key is wrong.</string>
+    <string name="error_not_found">This content was not found or was removed.</string>
+    <string name="error_rate_limited">Too many requests. Try again in a moment.</string>
+    <string name="error_network">Couldn’t reach the resolver service.</string>
+    <string name="error_server">The resolver service couldn’t handle this link.</string>
+    <string name="error_invalid_response">The resolver service sent an invalid response.</string>
+    <string name="error_download_manager">Android’s download manager refused the download.</string>
 </resources>

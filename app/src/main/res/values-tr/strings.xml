@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="share_label">TapFetch ile indir</string>
+
+    <string name="hero_title">Linki bırak.\nDosya senin.</string>
+    <string name="link_placeholder">Linki yapıştır veya yaz</string>
+    <string name="clear">Temizle</string>
+    <string name="paste_and_download">Yapıştır ve indir</string>
+    <string name="download">İndir</string>
+    <string name="resolving">Link kontrol ediliyor…</string>
+    <string name="kind_file">Medya dosyası</string>
+    <string name="kind_other">Kontrol edilecek</string>
+    <string name="download_queued">İndirme başladı: %1$s</string>
+    <string name="connect_title">Instagram, YouTube ve X</string>
+    <string name="connect_body">Bu linklerden indirmek için çözümleme servisinizi bağlayın.</string>
+    <string name="connect_action">Bağla</string>
+
+    <string name="downloads">İndirilenler</string>
+    <string name="downloads_empty">Henüz bir şey yok. İndirdiğiniz dosyalar burada ve İndirilenler klasöründe görünür.</string>
+    <string name="status_pending">Başlamayı bekliyor</string>
+    <string name="status_progress">%1$s / %2$s</string>
+    <string name="status_progress_unknown">%1$s indirildi</string>
+    <string name="status_waiting_network">Ağ bekleniyor</string>
+    <string name="status_retrying">Bağlantı koptu, birazdan denenecek</string>
+    <string name="status_done">Tamamlandı · %1$s</string>
+    <string name="status_failed">İndirilemedi. Yeniden denemek için dokunun.</string>
+    <string name="status_failed_http">Sunucu dosyayı vermedi (%1$d)</string>
+    <string name="status_failed_space">Yeterli depolama alanı yok</string>
+    <string name="more_options">%1$s için seçenekler</string>
+    <string name="cancel_download">İndirmeyi iptal et</string>
+    <string name="retry">Yeniden dene</string>
+    <string name="open">Aç</string>
+    <string name="share">Paylaş</string>
+    <string name="delete">Sil</string>
+    <string name="delete_title">Dosya silinsin mi?</string>
+    <string name="delete_body">%1$s cihazınızdan kaldırılacak.</string>
+    <string name="cancel">Vazgeç</string>
+    <string name="remove_from_list">Listeden kaldır</string>
+    <string name="error_no_app">Bu dosyayı açabilecek uygulama yok.</string>
+
+    <string name="settings">Ayarlar</string>
+    <string name="back">Geri</string>
+    <string name="settings_api_title">Çözümleme servisi</string>
+    <string name="settings_api_description">Instagram, YouTube ve X linkleri yalnızca buraya girdiğiniz servise gönderilir. Kullanım yetkiniz olan bir servisi, indirme hakkınız olan içerikler için kullanın.</string>
+    <string name="settings_endpoint">Servis adresi</string>
+    <string name="settings_endpoint_support">/resolve otomatik eklenir</string>
+    <string name="settings_endpoint_error">Geçerli bir https:// adresi girin</string>
+    <string name="settings_key">API anahtarı (isteğe bağlı)</string>
+    <string name="settings_key_support">Bu cihazda şifreli saklanır</string>
+    <string name="settings_save">Kaydet</string>
+    <string name="settings_saved">Kaydedildi</string>
+    <string name="settings_save_failed">Ayarlar kaydedilemedi</string>
+    <string name="settings_test">Bağlantıyı dene</string>
+    <string name="settings_testing">Deneniyor…</string>
+    <string name="test_ok">Servis yanıt verdi.</string>
+    <string name="test_denied">Servis API anahtarını kabul etmedi.</string>
+    <string name="test_not_found">Bu adreste /resolve bulunamadı.</string>
+    <string name="test_server_error">Servis hata döndürdü.</string>
+    <string name="test_unreachable">Servise ulaşılamadı.</string>
+    <string name="settings_privacy_title">Gizlilik</string>
+    <string name="settings_privacy_body">Reklam, takip ve hesap yok. Tek izin internet erişimi; pano yalnızca Yapıştır’a dokunduğunuzda okunur.</string>
+    <string name="settings_version">Sürüm %1$s</string>
+
+    <string name="error_no_link">Link bulunamadı. Bir link kopyalayıp tekrar deneyin.</string>
+    <string name="error_insecure_link">Yalnızca https:// linkleri indirilebilir.</string>
+    <string name="error_unsupported_link">Bu link bir gönderiye veya videoya ait değil.</string>
+    <string name="error_not_media">Bu link medya dosyası değil, web sayfası açıyor.</string>
+    <string name="error_link_unreachable">Link açılamadı. Linki ve bağlantınızı kontrol edin.</string>
+    <string name="error_link_denied">Site bu linke erişime izin vermedi.</string>
+    <string name="error_api_not_configured">Bu linki indirmek için Ayarlar’dan çözümleme servisi bağlayın.</string>
+    <string name="error_drm">Bu içerik DRM korumalı, indirilemez.</string>
+    <string name="error_access_denied">Bu içeriğe erişiminiz yok ya da API anahtarı yanlış.</string>
+    <string name="error_not_found">İçerik bulunamadı veya kaldırılmış.</string>
+    <string name="error_rate_limited">Çok fazla istek gönderildi. Birazdan tekrar deneyin.</string>
+    <string name="error_network">Çözümleme servisine ulaşılamadı.</string>
+    <string name="error_server">Çözümleme servisi bu linki işleyemedi.</string>
+    <string name="error_invalid_response">Çözümleme servisi geçersiz yanıt gönderdi.</string>
+    <string name="error_download_manager">Android indirme yöneticisi isteği reddetti.</string>
+</resources>

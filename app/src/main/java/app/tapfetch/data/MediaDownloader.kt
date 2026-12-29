@@ -1,4 +1,4 @@
-package app.medya.data
+package app.tapfetch.data
 
 import android.app.DownloadManager
 import android.content.Context
@@ -12,25 +12,27 @@ import kotlinx.coroutines.withContext
 /** Dosyayı sistemin DownloadManager servisiyle, depolama izni olmadan Downloads'a indirir. */
 class MediaDownloader(private val context: Context) {
 
-    /** @return kuyruğa alınan dosyanın adı; sistem isteği reddederse null. */
-    suspend fun enqueue(media: ResolvedMedia): String? = withContext(Dispatchers.IO) {
-        val fileName = uniqueName(media.fileName)
+    /** @return sistem isteği kabul ettiyse true. */
+    suspend fun enqueue(media: ResolvedMedia): Boolean = withContext(Dispatchers.IO) {
         try {
             val request = DownloadManager.Request(media.url.toUri())
-                .setTitle(fileName)
+                .setTitle(media.fileName)
                 .setMimeType(media.mimeType)
                 .setNotificationVisibility(
                     DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED,
                 )
-                .setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
+                .setDestinationInExternalPublicDir(
+                    Environment.DIRECTORY_DOWNLOADS,
+                    uniqueName(media.fileName),
+                )
             context.getSystemService(DownloadManager::class.java).enqueue(request)
-            fileName
+            true
         } catch (e: IllegalArgumentException) {
-            null // DownloadManager kullanıcı tarafından devre dışı bırakılmış.
+            false // DownloadManager kullanıcı tarafından devre dışı bırakılmış.
         } catch (e: IllegalStateException) {
-            null // Paylaşılan depolama bağlı değil.
+            false // Paylaşılan depolama bağlı değil.
         } catch (e: SecurityException) {
-            null
+            false
         }
     }
 

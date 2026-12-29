@@ -1,6 +1,7 @@
-package app.medya.data
+package app.tapfetch.data
 
 import java.io.IOException
+import java.net.URI
 import kotlinx.coroutines.CancellationException
 import org.json.JSONException
 import org.json.JSONObject
@@ -21,6 +22,9 @@ enum class ResolveError {
     NO_LINK,
     INSECURE_LINK,
     UNSUPPORTED_LINK,
+    NOT_MEDIA,
+    LINK_UNREACHABLE,
+    LINK_DENIED,
     API_NOT_CONFIGURED,
     DRM_PROTECTED,
     ACCESS_DENIED,
@@ -32,20 +36,44 @@ enum class ResolveError {
 }
 
 /**
- * Doğrudan medya bağlantılarını olduğu gibi kabul eder, sosyal platform bağlantılarını ise
+ * Doğrudan medya bağlantılarını olduğu gibi kabul eder, uzantısızların türünü sunucuya sorar, sosyal platform bağlantılarını ise
  * kullanıcının tanımladığı yetkili API'ye sorar. Platformlara kendisi hiç istek atmaz.
  */
 class DefaultMediaResolverRepository(
     private val settings: SettingsSource,
     private val api: ResolverApi,
+    private val probe: LinkProbe,
 ) : MediaResolverRepository {
 
     override suspend fun resolve(sharedText: String): ResolveResult =
         when (val link = LinkParser.parse(sharedText)) {
             is ParsedLink.Direct -> ResolveResult.Success(link.media)
             is ParsedLink.Social -> resolveWithApi(link.url)
+            is ParsedLink.Unknown -> resolveByProbing(link.uri)
             is ParsedLink.Invalid -> ResolveResult.Failure(link.error)
         }
+
+    private suspend fun resolveByProbing(uri: URI): ResolveResult {
+        val url = uri.toASCIIString()
+        val found = try {
+            probe.probe(url)
+        } catch (e: IOException) {
+            return ResolveResult.Failure(ResolveError.LINK_UNREACHABLE)
+        }
+        if (found.code !in 200..299) {
+            return ResolveResult.Failure(
+                when (found.code) {
+                    401, 403, 451 -> ResolveError.LINK_DENIED
+                    404, 410 -> ResolveError.NOT_FOUND
+                    else -> ResolveError.LINK_UNREACHABLE
+                },
+            )
+        }
+        val name = found.fileName ?: LinkParser.lastSegment(uri)
+        val mime = MediaTypes.resolveMime(found.contentType, name)
+            ?: return ResolveResult.Failure(ResolveError.NOT_MEDIA)
+        return ResolveResult.Success(ResolvedMedia(url, MediaTypes.safeFileName(name, mime), mime))
+    }
 
     private suspend fun resolveWithApi(url: String): ResolveResult {
         val config = settings.load()

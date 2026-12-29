@@ -1,18 +1,24 @@
-package app.medya.data
+package app.tapfetch.data
 
 import java.net.URI
 import java.net.URISyntaxException
+
+enum class Platform(val label: String) { INSTAGRAM("Instagram"), YOUTUBE("YouTube"), X("X") }
 
 sealed interface ParsedLink {
     data class Direct(val media: ResolvedMedia) : ParsedLink
 
     /** [url], izleme parametrelerinden arındırılmış standart gönderi adresidir. */
-    data class Social(val url: String) : ParsedLink
+    data class Social(val platform: Platform, val url: String) : ParsedLink
+
+    /** Uzantısından türü anlaşılmayan adres; içeriği sunucuya sorulmalıdır. */
+    data class Unknown(val uri: URI) : ParsedLink
     data class Invalid(val error: ResolveError) : ParsedLink
 }
 
 object LinkParser {
     private val urlInText = Regex("""https?://[^\s<>"]+""", RegexOption.IGNORE_CASE)
+    private val bareLink = Regex("""(?:[a-z0-9-]+\.)+[a-z]{2,}/\S+""", RegexOption.IGNORE_CASE)
     private const val TRAILING_PUNCTUATION = ".,;:!?)]}'’”»…"
 
     private const val ID = "[A-Za-z0-9_-]+"
@@ -26,25 +32,33 @@ object LinkParser {
     private val xPath = Regex("(/(?:i/web|i|[A-Za-z0-9_]{1,15})/status/\\d+)(?:/.*)?")
 
     fun parse(text: String): ParsedLink {
-        val raw = urlInText.find(text)?.value?.trimEnd { it in TRAILING_PUNCTUATION }
+        val raw = findUrl(text)?.trimEnd { it in TRAILING_PUNCTUATION }
             ?: return ParsedLink.Invalid(ResolveError.NO_LINK)
-        val uri = parseUri(raw) ?: return ParsedLink.Invalid(ResolveError.NO_LINK)
+        val parsed = parseUri(raw) ?: return ParsedLink.Invalid(ResolveError.NO_LINK)
+        val uri = toHttps(parsed) ?: return ParsedLink.Invalid(ResolveError.INSECURE_LINK)
 
         val host = uri.host.lowercase()
-        if (isSocialHost(host)) {
-            return socialUrl(host, uri)?.let { ParsedLink.Social(it) }
+        platformOf(host)?.let { platform ->
+            return socialUrl(host, uri)?.let { ParsedLink.Social(platform, it) }
                 ?: ParsedLink.Invalid(ResolveError.UNSUPPORTED_LINK)
         }
 
         val name = lastSegment(uri)
-        val mime = MediaTypes.mimeFromName(name)
-            ?: return ParsedLink.Invalid(ResolveError.UNSUPPORTED_LINK)
-        if (!uri.scheme.equals("https", ignoreCase = true)) {
-            return ParsedLink.Invalid(ResolveError.INSECURE_LINK)
-        }
+        val mime = MediaTypes.mimeFromName(name) ?: return ParsedLink.Unknown(uri)
         return ParsedLink.Direct(
             ResolvedMedia(uri.toASCIIString(), MediaTypes.safeFileName(name, mime), mime),
         )
+    }
+
+    private fun findUrl(text: String): String? =
+        urlInText.find(text)?.value
+            ?: text.trim().takeIf(bareLink::matches)?.let { "https://$it" }
+
+    /** http adresini https'e yükseltir; özel port belirtilmişse yükseltme güvenli değildir. */
+    private fun toHttps(uri: URI): URI? = when {
+        uri.scheme.equals("https", ignoreCase = true) -> uri
+        uri.port == -1 -> URI("https" + uri.toString().substring("http".length))
+        else -> null
     }
 
     fun httpsUriOrNull(raw: String): URI? =
@@ -59,13 +73,14 @@ object LinkParser {
         null
     }
 
-    private fun isSocialHost(host: String) = when (host) {
-        "instagram.com", "www.instagram.com", "m.instagram.com",
+    private fun platformOf(host: String): Platform? = when (host) {
+        "instagram.com", "www.instagram.com", "m.instagram.com" -> Platform.INSTAGRAM
         "youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be",
+        -> Platform.YOUTUBE
         "x.com", "www.x.com", "mobile.x.com",
         "twitter.com", "www.twitter.com", "mobile.twitter.com",
-        -> true
-        else -> false
+        -> Platform.X
+        else -> null
     }
 
     private fun socialUrl(host: String, uri: URI): String? {

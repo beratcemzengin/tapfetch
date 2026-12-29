@@ -1,4 +1,4 @@
-package app.medya.data
+package app.tapfetch.data
 
 import java.io.IOException
 import java.net.HttpURLConnection

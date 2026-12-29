@@ -14,5 +14,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MedyaIndirici"
+rootProject.name = "TapFetch"
 include(":app")

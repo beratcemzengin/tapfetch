@@ -1,4 +1,4 @@
-package app.medya
+package app.tapfetch
 
 import android.content.Intent
 import android.os.Bundle
@@ -24,9 +24,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.lifecycleScope
-import app.medya.ui.DownloadState
-import app.medya.ui.DownloadViewModel
-import app.medya.ui.MedyaTheme
+import app.tapfetch.ui.DownloadState
+import app.tapfetch.ui.DownloadViewModel
+import app.tapfetch.ui.TapFetchTheme
 import kotlinx.coroutines.launch
 
 /**
@@ -40,7 +40,7 @@ class ShareReceiverActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        setContent { MedyaTheme { ResolvingIndicator() } }
+        setContent { TapFetchTheme { ResolvingIndicator() } }
 
         // Ekran döndürüldüğünde ViewModel yaşadığı için istek ikinci kez başlatılmaz.
         if (downloads.state.value == DownloadState.Idle) downloads.download(sharedText())

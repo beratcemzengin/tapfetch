@@ -1,4 +1,4 @@
-package app.medya.data
+package app.tapfetch.data
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec

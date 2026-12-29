@@ -1,4 +1,4 @@
-package app.medya.data
+package app.tapfetch.data
 
 /** Dosya uzantısı, MIME türü ve güvenli dosya adı kuralları. */
 object MediaTypes {

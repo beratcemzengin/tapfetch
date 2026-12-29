@@ -1,7 +1,7 @@
-package app.medya
+package app.tapfetch
 
-import app.medya.data.ApiResponse
-import app.medya.data.HttpResolverApi
+import app.tapfetch.data.ApiResponse
+import app.tapfetch.data.HttpResolverApi
 import java.net.InetAddress
 import java.net.ServerSocket
 import kotlin.concurrent.thread

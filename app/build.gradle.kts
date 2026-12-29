@@ -10,15 +10,15 @@ plugins {
 val buildNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
 
 android {
-    namespace = "app.medya"
+    namespace = "app.tapfetch"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "app.medya.indirici"
+        applicationId = "app.tapfetch"
         minSdk = 29
         targetSdk = 35
         versionCode = buildNumber
-        versionName = "1.0.$buildNumber"
+        versionName = "2.0.$buildNumber"
     }
 
     compileOptions {
@@ -28,6 +28,7 @@ android {
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 

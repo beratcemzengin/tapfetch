@@ -1,15 +1,17 @@
-package app.medya
+package app.tapfetch
 
-import app.medya.data.ApiResponse
-import app.medya.data.DefaultMediaResolverRepository
-import app.medya.data.MediaTypes
-import app.medya.data.ResolveError
-import app.medya.data.ResolveResult
-import app.medya.data.ResolvedMedia
-import app.medya.data.ResolverApi
-import app.medya.data.ResolverEndpoint
-import app.medya.data.ResolverSettings
-import app.medya.data.SettingsSource
+import app.tapfetch.data.ApiResponse
+import app.tapfetch.data.DefaultMediaResolverRepository
+import app.tapfetch.data.LinkProbe
+import app.tapfetch.data.MediaTypes
+import app.tapfetch.data.ProbeResult
+import app.tapfetch.data.ResolveError
+import app.tapfetch.data.ResolveResult
+import app.tapfetch.data.ResolvedMedia
+import app.tapfetch.data.ResolverApi
+import app.tapfetch.data.ResolverEndpoint
+import app.tapfetch.data.ResolverSettings
+import app.tapfetch.data.SettingsSource
 import java.io.IOException
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -23,6 +25,7 @@ class RepositoryTest {
     private fun resolve(
         text: String = post,
         settings: ResolverSettings = ResolverSettings("https://api.example.com/", "anahtar"),
+        probe: () -> ProbeResult = { error("Sunucuya sorulmamalıydı") },
         respond: () -> ApiResponse = { error("API çağrılmamalıydı") },
     ): ResolveResult = runBlocking {
         DefaultMediaResolverRepository(
@@ -35,6 +38,9 @@ class RepositoryTest {
                     return respond()
                 }
             },
+            object : LinkProbe {
+                override suspend fun probe(url: String) = probe()
+            },
         ).resolve(text)
     }
 
@@ -46,6 +52,26 @@ class RepositoryTest {
         val result = resolve("https://example.com/a.png")
         assertEquals(ResolveResult.Success(ResolvedMedia("https://example.com/a.png", "a.png", "image/png")), result)
         assertEquals(0, calls.size)
+    }
+
+    @Test
+    fun `uzantisiz link icerik turune gore degerlendirilir`() {
+        val url = "https://example.com/file?id=1"
+        assertEquals(
+            ResolveResult.Success(ResolvedMedia(url, "tatil.mp4", "video/mp4")),
+            resolve(url, probe = { ProbeResult(200, "video/mp4", "tatil.mp4") }),
+        )
+        assertEquals(
+            ResolveResult.Success(ResolvedMedia(url, "file.jpg", "image/jpeg")),
+            resolve(url, probe = { ProbeResult(206, "image/jpeg", null) }),
+        )
+        assertEquals(
+            failure(ResolveError.NOT_MEDIA),
+            resolve(url, probe = { ProbeResult(200, "text/html; charset=utf-8", null) }),
+        )
+        assertEquals(failure(ResolveError.LINK_DENIED), resolve(url, probe = { ProbeResult(403, null, null) }))
+        assertEquals(failure(ResolveError.NOT_FOUND), resolve(url, probe = { ProbeResult(404, null, null) }))
+        assertEquals(failure(ResolveError.LINK_UNREACHABLE), resolve(url, probe = { throw IOException() }))
     }
 
     @Test
